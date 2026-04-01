@@ -1,0 +1,151 @@
+/* ============================================================
+   CUSTOM SEARCHABLE SELECT (cselect)
+   ============================================================ */
+.cselect {
+  font-size: var(--font-size-sm);
+  position: relative;
+  user-select: none;
+  width: 100%;
+}
+
+/* Trigger button */
+.cselect__trigger {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  padding-right: 32px;
+  text-align: left;
+  transition: border-color var(--transition-fast);
+  width: 100%;
+}
+
+.cselect__trigger:hover,
+.cselect--open .cselect__trigger {
+  border-color: var(--color-border-focus);
+}
+
+.cselect__value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cselect__arrow {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  transition: transform var(--transition-base);
+}
+
+.cselect--open .cselect__arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.cselect__panel {
+  background: #ffffff;
+  border: 1px solid var(--color-border-focus);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  left: 0;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 2px);
+  z-index: var(--z-select-panel);
+}
+
+/* Search input */
+.cselect__search-wrap {
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-sm);
+  position: relative;
+}
+
+.cselect__search-icon {
+  color: var(--color-text-muted);
+  left: 18px;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cselect__search-input {
+  border: 1px solid var(--color-border-focus);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  outline: none;
+  padding: 6px var(--space-sm) 6px 30px;
+  width: 100%;
+}
+
+.cselect__search-input:focus {
+  border-color: var(--color-primary);
+}
+
+/* Options list */
+.cselect__list {
+  list-style: none;
+  margin: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.cselect__list::-webkit-scrollbar {
+  width: 5px;
+}
+.cselect__list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.cselect__list::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.cselect__option {
+  align-items: center;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  display: flex;
+  font-size: var(--font-size-sm);
+  gap: var(--space-sm);
+  padding: 8px var(--space-md);
+  transition: background-color var(--transition-fast);
+}
+
+.cselect__option:hover {
+  background-color: var(--color-bg-page);
+}
+
+.cselect__option--selected {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.cselect__option--selected:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.cselect__option--empty {
+  color: var(--color-text-muted);
+  cursor: default;
+  font-style: italic;
+}
+
+.cselect__flag {
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1;
+}

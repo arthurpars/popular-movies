@@ -1,0 +1,21 @@
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+.main {
+  align-items: start;
+  column-gap: var(--space-xl);
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: auto 1fr;
+  margin: 0 auto;
+  max-width: var(--container-max);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+/* Title spans full width above both sidebar and content columns */
+.main__title {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semi);
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-lg);
+}
