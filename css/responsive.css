@@ -1,0 +1,118 @@
+/* ============================================================
+   RESPONSIVE — TABLET (≤ 1200px)
+   ============================================================ */
+@media (max-width: 1200px) {
+  :root {
+    --sidebar-width: 230px;
+  }
+  .movie-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .footer__nav {
+    gap: var(--space-xl);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — HEADER SQUEEZE (≤ 1100px)
+   ============================================================ */
+@media (max-width: 1100px) {
+  .header__nav-item {
+    font-size: var(--font-size-base);
+  }
+  .header__btn,
+  .header__lang-btn {
+    font-size: var(--font-size-sm);
+  }
+  .header__inner {
+    gap: var(--space-md);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — SMALL TABLET (≤ 960px)
+   ============================================================ */
+@media (max-width: 960px) {
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .sidebar {
+    margin-bottom: var(--space-lg);
+    max-height: none;
+    width: 100%;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .header__hamburger {
+    display: flex;
+  }
+  .header__logo-img {
+    height: 52px;
+    object-fit: contain;
+    width: 52px;
+  }
+  .header__nav {
+    display: none;
+  }
+  .header__inner {
+    gap: 0;
+    position: relative;
+  }
+
+  .header__logo {
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+  }
+
+  .header__actions {
+    margin-left: auto;
+  }
+
+  .header__icon-btn,
+  .header__lang-btn,
+  .header__btn {
+    display: none;
+  }
+
+  .header__person-btn {
+    display: flex;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+  .footer__nav {
+    gap: var(--space-xl);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE (≤ 640px)
+   ============================================================ */
+@media (max-width: 640px) {
+  .main {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+  }
+
+  .movie-grid {
+    gap: var(--space-md);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — SMALL MOBILE (≤ 400px)
+   ============================================================ */
+@media (max-width: 400px) {
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+}

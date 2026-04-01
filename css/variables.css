@@ -1,0 +1,60 @@
+/* ============================================================
+   CSS VARIABLES — TMDB Design Tokens
+   ============================================================ */
+:root {
+  --color-accent: #01d277;
+  --color-bg-card: #ffffff;
+  --color-bg-filter-header: #ffffff;
+  --color-bg-footer: #032541;
+  --color-bg-header: #032541;
+  --color-bg-page: #f8f9fa;
+  --color-bg-sidebar: #ffffff;
+  --color-border: #e3e3e3;
+  --color-border-focus: #01b4e4;
+  --color-error: #db2360;
+  --color-placeholder: #c0c0c0;
+  --color-poster-bg: #dbdbdb;
+  --color-primary: #01b4e4;
+  --color-primary-dark: #0099c3;
+  --color-text-footer-muted: rgba(255, 255, 255, 0.7);
+  --color-text-light: #ffffff;
+  --color-text-muted: #999999;
+  --color-text-primary: #000000;
+  --color-text-secondary: #666666;
+  --container-max: 1400px;
+  --font-family: "Source Sans Pro", Arial, sans-serif;
+  --font-size-base: 15px;
+  --font-size-md: 17px;
+  --font-size-sm: 14px;
+  --font-size-xs: 12px;
+  --font-weight-bold: 700;
+  --font-weight-semi: 600;
+  --header-height: 64px;
+  --radius-card: 8px;
+  --radius-circle: 50%;
+  --radius-md: 8px;
+  --radius-pill: 20px;
+  --radius-sm: 4px;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-sidebar: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --sidebar-width: 260px;
+  --space-lg: 24px;
+  --space-md: 16px;
+  --space-sm: 8px;
+  --space-xl: 32px;
+  --space-xs: 4px;
+  --space-xxl: 48px;
+  --transition-base: 0.25s ease;
+  --transition-fast: 0.15s ease;
+  --transition-slow: 0.4s ease;
+  --z-card-popup: 4;
+  --z-draghandle: 2;
+  --z-dropdown: 5;
+  --z-header: 7;
+  --z-menu-btn: 3;
+  --z-score-ring: 1;
+  --z-select-panel: 6;
+  --z-sticky-bar: 9;
+  --z-tooltip: 8;
+}

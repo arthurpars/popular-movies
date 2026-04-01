@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popular Movies — The Movie Database (TMDB)</title>
+    <meta
+      name="description"
+      content="Discover the most popular movies right now on TMDB."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/cards.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/cselect.css" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://www.themoviedb.org/favicon.ico"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header" role="banner">
+      <div class="header__inner">
+        <button
+          class="header__hamburger"
+          id="js-hamburger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          type="button"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a
+          href=""
+          onclick="
+            location.reload();
+            return false;
+          "
+          class="header__logo"
+          aria-label="TMDB Home"
+        >
+          <img
+            class="header__logo-img"
+            src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg"
+            alt="The Movie Database (TMDB)"
+            width="154"
+            height="20"
+          />
+        </a>
+
+        <nav class="header__nav" aria-label="Primary navigation">
+          <a href="#" class="header__nav-item">Movies</a>
+          <a href="#" class="header__nav-item">TV Shows</a>
+          <a href="#" class="header__nav-item">People</a>
+          <a href="#" class="header__nav-item">Awards</a>
+          <a href="#" class="header__nav-item">More</a>
+        </nav>
+
+        <div class="header__actions">
+          <button
+            class="header__icon-btn"
+            aria-label="Add content"
+            type="button"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+          <button class="header__lang-btn" aria-label="Language" type="button">
+            EN
+          </button>
+          <a href="#" class="header__btn">Login</a>
+          <a href="#" class="header__btn">Join TMDB</a>
+          <button class="header__person-btn" aria-label="Account" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+          </button>
+          <button class="header__search-btn" aria-label="Search" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- MOBILE NAV DRAWER -->
+      <nav class="mobile-nav" id="js-mobile-nav" aria-label="Mobile navigation">
+        <a href="#" class="mobile-nav__item">Movies</a>
+        <a href="#" class="mobile-nav__item">TV Shows</a>
+        <a href="#" class="mobile-nav__item">People</a>
+        <a href="#" class="mobile-nav__item">Awards</a>
+        <a href="#" class="mobile-nav__item">More</a>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="main-content">
+      <h1 class="main__title">Popular Movies</h1>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Filter and sort options">
+        <!-- SORT PANEL -->
+        <div class="filter-panel" role="region" aria-label="Sort options">
+          <div
+            class="filter-panel__header"
+            id="sort-panel-header"
+            aria-controls="sort-panel-body"
+            aria-expanded="false"
+            role="button"
+            tabindex="0"
+          >
+            <span class="filter-panel__title">Sort</span>
+            <svg
+              class="filter-panel__chevron"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+          <div class="filter-panel__body" id="sort-panel-body">
+            <div class="filter-section">
+              <label class="filter-section__label" for="js-sort-select"
+                >Sort Results By</label
+              >
+              <div class="filter-panel__select-wrap">
+                <select
+                  class="filter-panel__select"
+                  id="js-sort-select"
+                  aria-label="Sort movies by"
+                >
+                  <option value="popularity.desc">Popularity Descending</option>
+                  <option value="popularity.asc">Popularity Ascending</option>
+                  <option value="vote_average.desc">Rating Descending</option>
+                  <option value="vote_average.asc">Rating Ascending</option>
+                  <option value="primary_release_date.desc">
+                    Release Date Descending
+                  </option>
+                  <option value="primary_release_date.asc">
+                    Release Date Ascending
+                  </option>
+                  <option value="title.asc">Title (A–Z)</option>
+                  <option value="title.desc">Title (Z–A)</option>
+                </select>
+                <svg
+                  class="filter-panel__select-arrow"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILTER PANEL -->
+        <div class="filter-panel" role="region" aria-label="Filter options">
+          <div
+            class="filter-panel__header"
+            id="filter-panel-header"
+            aria-controls="filter-panel-body"
+            aria-expanded="true"
+            role="button"
+            tabindex="0"
+          >
+            <span class="filter-panel__title">Filters</span>
+            <svg
+              class="filter-panel__chevron filter-panel__chevron--open"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+          <div
+            class="filter-panel__body filter-panel__body--open"
+            id="filter-panel-body"
+          >
+            <!-- RELEASE DATE -->
+            <div class="filter-section">
+              <span class="filter-section__label">Release Dates</span>
+
+              <!-- Search all releases checkbox -->
+              <div class="filter-checkbox">
+                <input
+                  type="checkbox"
+                  class="filter-checkbox__input"
+                  id="js-search-all-releases"
+                  checked
+                />
+                <label
+                  class="filter-checkbox__label"
+                  for="js-search-all-releases"
+                  >Search all releases?</label
+                >
+              </div>
+
+              <!-- Conditional: shown when Search all releases is unchecked -->
+              <div
+                class="filter-release-types"
+                id="js-release-types"
+                style="display: none"
+              >
+                <div class="filter-checkbox">
+                  <input
+                    type="checkbox"
+                    class="filter-checkbox__input"
+                    id="js-search-all-countries"
+                    checked
+                  />
+                  <label
+                    class="filter-checkbox__label"
+                    for="js-search-all-countries"
+                    >Search all countries?</label
+                  >
+                </div>
+
+                <!-- Country selector — shown when Search all countries is unchecked -->
+                <div
+                  class="filter-country"
+                  id="js-country-selector"
+                  style="display: none"
+                >
+                  <div class="filter-panel__select-wrap">
+                    <select
+                      class="filter-panel__select"
+                      id="js-country-select"
+                      aria-label="Select country"
+                    >
+                      <option value="">Select a country...</option>
+                    </select>
+                    <svg
+                      class="filter-panel__select-arrow"
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div
+                  class="filter-release-types__checkboxes"
+                  id="js-release-type-list"
+                >
+                  <div class="filter-checkbox">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox__input"
+                      id="js-release-type-2"
+                      value="2"
+                      checked
+                    />
+                    <label
+                      class="filter-checkbox__label"
+                      for="js-release-type-2"
+                      >Theatrical (limited)</label
+                    >
+                  </div>
+                  <div class="filter-checkbox">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox__input"
+                      id="js-release-type-3"
+                      value="3"
+                      checked
+                    />
+                    <label
+                      class="filter-checkbox__label"
+                      for="js-release-type-3"
+                      >Theatrical</label
+                    >
+                  </div>
+                  <div class="filter-checkbox">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox__input"
+                      id="js-release-type-1"
+                      value="1"
+                      checked
+                    />
+                    <label
+                      class="filter-checkbox__label"
+                      for="js-release-type-1"
+                      >Premiere</label
+                    >
+                  </div>
+                  <div class="filter-checkbox">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox__input"
+                      id="js-release-type-4"
+                      value="4"
+                      checked
+                    />
+                    <label
+                      class="filter-checkbox__label"
+                      for="js-release-type-4"
+                      >Digital</label
+                    >
+                  </div>
+                  <div class="filter-checkbox">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox__input"
+                      id="js-release-type-5"
+                      value="5"
+                      checked
+                    />
+                    <label
+                      class="filter-checkbox__label"
+                      for="js-release-type-5"
+                      >Physical</label
+                    >
+                  </div>
+                  <div class="filter-checkbox">
+                    <input
+                      type="checkbox"
+                      class="filter-checkbox__input"
+                      id="js-release-type-6"
+                      value="6"
+                      checked
+                    />
+                    <label
+                      class="filter-checkbox__label"
+                      for="js-release-type-6"
+                      >TV</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-date-range">
+                <div class="filter-date-range__row">
+                  <label class="filter-date-range__sublabel" for="js-date-from"
+                    >from</label
+                  >
+                  <input
+                    type="date"
+                    class="filter-date-range__input"
+                    id="js-date-from"
+                    aria-label="Release date from"
+                  />
+                </div>
+                <div class="filter-date-range__row">
+                  <label class="filter-date-range__sublabel" for="js-date-to"
+                    >to</label
+                  >
+                  <input
+                    type="date"
+                    class="filter-date-range__input"
+                    id="js-date-to"
+                    aria-label="Release date to"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- GENRES -->
+            <div class="filter-section filter-section--genres">
+              <span class="filter-section__label" id="genre-label">Genres</span>
+              <ul
+                class="genre-list"
+                id="js-genre-list"
+                aria-labelledby="genre-label"
+                role="group"
+              ></ul>
+            </div>
+
+            <!-- ORIGINAL LANGUAGE -->
+            <div class="filter-section">
+              <label class="filter-section__label" for="js-language-select">
+                Language
+                <span
+                  class="filter-section__hint"
+                  title="Filter by the original language of the movie"
+                  >?</span
+                >
+              </label>
+              <div class="filter-panel__select-wrap">
+                <select
+                  class="filter-panel__select filter-panel__lang-select"
+                  id="js-language-select"
+                  aria-label="Filter by original language"
+                >
+                  <option value="all">None Selected</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- USER SCORE -->
+            <div class="filter-section">
+              <span class="filter-section__label">User Score</span>
+              <div id="js-score-slider" class="k-slider-container"></div>
+            </div>
+
+            <!-- MINIMUM USER VOTES -->
+            <div class="filter-section">
+              <span class="filter-section__label">Minimum User Votes</span>
+              <div id="js-votes-slider" class="k-slider-container"></div>
+            </div>
+
+            <!-- RUNTIME -->
+            <div class="filter-section">
+              <span class="filter-section__label">Runtime</span>
+              <div id="js-runtime-slider" class="k-slider-container"></div>
+            </div>
+
+            <!-- KEYWORDS -->
+            <div class="filter-section">
+              <label class="filter-section__label" for="js-keyword-input"
+                >Keywords</label
+              >
+              <div class="keyword-search">
+                <input
+                  type="text"
+                  class="keyword-search__input"
+                  id="js-keyword-input"
+                  placeholder="Filter by keywords..."
+                  autocomplete="off"
+                  aria-label="Search for keywords"
+                  aria-autocomplete="list"
+                  aria-controls="js-keyword-suggestions"
+                />
+                <svg
+                  class="keyword-search__icon"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <div
+                  class="keyword-search__suggestions"
+                  id="js-keyword-suggestions"
+                  role="listbox"
+                  aria-label="Keyword suggestions"
+                ></div>
+              </div>
+              <div
+                class="keyword-tags"
+                id="js-keyword-tags"
+                aria-label="Selected keywords"
+                aria-live="polite"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEARCH BUTTON — outside panel body, always visible -->
+        <button
+          class="filter-panel__search-btn"
+          id="js-search-btn"
+          type="button"
+          aria-label="Apply filters and search movies"
+        >
+          Search
+        </button>
+      </aside>
+
+      <!-- MOVIE GRID -->
+      <section
+        class="content"
+        aria-label="Movie results"
+        aria-live="polite"
+        aria-busy="true"
+      >
+        <div class="movie-grid" id="js-movie-grid" role="list"></div>
+        <div
+          class="load-more"
+          id="js-load-more"
+          style="display: none"
+          aria-label="Load more movies"
+        >
+          <button
+            class="load-more__btn"
+            id="js-load-more-btn"
+            type="button"
+            aria-label="Load 20 more movies"
+          >
+            Load More
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="#" class="footer__logo-link" aria-label="TMDB Home">
+            <img
+              class="footer__logo-img"
+              src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg"
+              alt="The Movie Database (TMDB)"
+              width="130"
+              height="94"
+            />
+          </a>
+          <a href="#" class="footer__cta">JOIN THE COMMUNITY</a>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <div class="footer__nav-col">
+            <h4 class="footer__nav-heading">THE BASICS</h4>
+            <ul class="footer__nav-list">
+              <li><a href="#" class="footer__nav-link">About TMDB</a></li>
+              <li><a href="#" class="footer__nav-link">Contact Us</a></li>
+              <li>
+                <a href="#" class="footer__nav-link">API Documentation</a>
+              </li>
+              <li><a href="#" class="footer__nav-link">API for Business</a></li>
+              <li><a href="#" class="footer__nav-link">System Status</a></li>
+            </ul>
+          </div>
+          <div class="footer__nav-col">
+            <h4 class="footer__nav-heading">GET INVOLVED</h4>
+            <ul class="footer__nav-list">
+              <li>
+                <a href="#" class="footer__nav-link">Contribution Bible</a>
+              </li>
+              <li><a href="#" class="footer__nav-link">Add New Movie</a></li>
+              <li><a href="#" class="footer__nav-link">Add New TV Show</a></li>
+            </ul>
+          </div>
+          <div class="footer__nav-col">
+            <h4 class="footer__nav-heading">COMMUNITY</h4>
+            <ul class="footer__nav-list">
+              <li><a href="#" class="footer__nav-link">Guidelines</a></li>
+              <li><a href="#" class="footer__nav-link">Discussions</a></li>
+              <li><a href="#" class="footer__nav-link">Leaderboard</a></li>
+              <li><a href="#" class="footer__nav-link">Support Forums</a></li>
+            </ul>
+          </div>
+          <div class="footer__nav-col">
+            <h4 class="footer__nav-heading">LEGAL</h4>
+            <ul class="footer__nav-list">
+              <li><a href="#" class="footer__nav-link">Terms of Use</a></li>
+              <li><a href="#" class="footer__nav-link">API Terms of Use</a></li>
+              <li><a href="#" class="footer__nav-link">Privacy Policy</a></li>
+              <li><a href="#" class="footer__nav-link">DMCA Policy</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- STICKY SEARCH BAR -->
+    <div class="sticky-search-bar" id="js-sticky-search-bar" aria-live="polite">
+      <button
+        class="sticky-search-bar__btn"
+        id="js-sticky-search-btn"
+        type="button"
+      >
+        Search
+      </button>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/custom-select.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

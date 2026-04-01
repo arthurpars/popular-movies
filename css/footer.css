@@ -1,0 +1,157 @@
+/* ============================================================
+   STICKY SEARCH BAR
+   ============================================================ */
+.sticky-search-bar {
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  transform: translateY(100%);
+  z-index: var(--z-sticky-bar);
+
+  background: linear-gradient(
+    to right,
+    var(--color-primary),
+    var(--color-accent)
+  );
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.sticky-search-bar--visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.sticky-search-bar__btn {
+  color: var(--color-text-light);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semi);
+  letter-spacing: 0.3px;
+  padding: 14px;
+  text-align: center;
+  width: 100%;
+}
+
+.sticky-search-bar__btn:hover {
+  opacity: 0.9;
+}
+
+/* ============================================================
+   FOOTER — matches real TMDB layout
+   ============================================================ */
+.footer {
+  background-color: var(--color-bg-footer);
+  margin-top: var(--space-xxl);
+  padding: var(--space-xxl) var(--space-lg);
+}
+
+.footer__inner {
+  align-items: flex-start;
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 860px;
+}
+
+/* Brand column: logo + CTA */
+.footer__brand {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--space-lg);
+}
+
+.footer__logo-link {
+  display: block;
+}
+
+.footer__logo-img {
+  height: 94px;
+  width: 130px;
+}
+
+/* "JOIN THE COMMUNITY" outlined button — teal border + teal text, no fill */
+.footer__cta {
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  display: inline-block;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 1px;
+  padding: 10px 16px;
+  white-space: nowrap;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.footer__cta:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg-header);
+}
+
+/* Nav columns */
+.footer__nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--space-xl);
+}
+
+.footer__nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 100px;
+}
+
+.footer__nav-heading {
+  color: var(--color-text-light);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-xs);
+}
+
+.footer__nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer__nav-link {
+  color: var(--color-text-footer-muted);
+  font-size: var(--font-size-md);
+  transition: color var(--transition-fast);
+}
+
+.footer__nav-link:hover {
+  color: var(--color-text-light);
+}
+
+/* ============================================================
+   SCROLLBAR STYLING
+   ============================================================ */
+.keyword-search__suggestions::-webkit-scrollbar {
+  width: 4px;
+}
+.keyword-search__suggestions::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.keyword-search__suggestions::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}

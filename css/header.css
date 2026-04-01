@@ -1,0 +1,209 @@
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  background-color: var(--color-bg-header);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  height: var(--header-height);
+  position: sticky;
+  top: 0;
+  transform: translateY(0);
+  z-index: var(--z-header);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.header--hidden {
+  box-shadow: none;
+  transform: translateY(-100%);
+}
+
+.header__inner {
+  align-items: center;
+  display: flex;
+  gap: var(--space-xl);
+  height: 100%;
+  margin: 0 auto;
+  max-width: var(--container-max);
+  padding: 0 var(--space-lg);
+}
+
+.header__logo {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.header__logo-img {
+  height: 20px;
+  object-fit: contain;
+  width: 154px;
+}
+
+.header__nav {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: 2px;
+}
+
+.header__nav-item {
+  border-radius: var(--radius-sm);
+  color: var(--color-text-light);
+  font-size: 18px;
+  font-weight: var(--font-weight-semi);
+  padding: var(--space-sm) var(--space-md);
+  transition: background-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.header__nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header__actions {
+  align-items: center;
+  display: flex;
+  gap: var(--space-md);
+  margin-left: auto;
+}
+
+/* + icon button */
+.header__icon-btn {
+  align-items: center;
+  border-radius: var(--radius-circle);
+  color: var(--color-text-light);
+  display: flex;
+  height: 32px;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+  width: 32px;
+}
+
+.header__icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* EN language box */
+.header__lang-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 3px;
+  color: var(--color-text-light);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semi);
+  line-height: 1.4;
+  padding: 3px 7px;
+  transition: border-color var(--transition-fast);
+}
+
+.header__lang-btn:hover {
+  border-color: var(--color-text-light);
+}
+
+.header__btn {
+  border-radius: var(--radius-sm);
+  color: var(--color-text-light);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semi);
+  padding: var(--space-xs) var(--space-sm);
+  transition: background-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.header__btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header__search-btn {
+  align-items: center;
+  border-radius: var(--radius-circle);
+  color: var(--color-primary);
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+  width: 36px;
+}
+
+.header__search-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header__person-btn {
+  align-items: center;
+  border-radius: var(--radius-circle);
+  color: var(--color-text-light);
+  display: none;
+  height: 36px;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+  width: 36px;
+}
+
+.header__person-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================================
+   HAMBURGER BUTTON & MOBILE NAV
+   ============================================================ */
+.header__hamburger {
+  display: none;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 5px;
+  padding: 6px;
+}
+
+.header__hamburger span {
+  background: var(--color-text-light);
+  border-radius: 2px;
+  display: block;
+  height: 2px;
+  width: 22px;
+
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
+}
+
+/* Animate into × when open */
+.header__hamburger--open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.header__hamburger--open span:nth-child(2) {
+  opacity: 0;
+}
+.header__hamburger--open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-nav {
+  background: var(--color-bg-header);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: none;
+  left: 0;
+  padding: var(--space-sm) 0;
+  position: absolute;
+  right: 0;
+  top: 100%;
+}
+
+.mobile-nav--open {
+  display: block;
+}
+
+.mobile-nav__item {
+  color: var(--color-text-light);
+  display: block;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semi);
+  padding: var(--space-md) var(--space-lg);
+  transition: background-color var(--transition-fast);
+}
+
+.mobile-nav__item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
